@@ -73,7 +73,7 @@ test.describe('todo list', () => {
     await addItem(page, 'Open');
     await addItem(page, 'Closed');
     await page.getByLabel('Done: Closed').check();
-    await page.getByRole('button', { name: 'Done' }).click();
+    await page.getByRole('button', { name: 'Done', exact: true }).click();
     await expect(page.getByRole('listitem')).toHaveCount(1);
     await expect(page.getByRole('listitem')).toContainText('Closed');
   });
@@ -82,7 +82,7 @@ test.describe('todo list', () => {
     await addItem(page, 'Open');
     await addItem(page, 'Closed');
     await page.getByLabel('Done: Closed').check();
-    await page.getByRole('button', { name: 'Done' }).click();
+    await page.getByRole('button', { name: 'Done', exact: true }).click();
     await page.getByRole('button', { name: 'All' }).click();
     await expect(page.getByRole('listitem')).toHaveCount(2);
     await expect(page.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
