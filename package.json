@@ -1,0 +1,29 @@
+{
+  "name": "pr-new-tests-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Run only the Playwright tests a pull request adds.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node app/server.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:selector": "node --test \"test/**/*.test.mjs\"",
+    "select": "node scripts/new-tests.mjs",
+    "bench": "node scripts/bench.mjs",
+    "check:locations": "node scripts/check-locations.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

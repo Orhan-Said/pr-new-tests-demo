@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sign up</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<nav aria-label="Main"><a href="/">Home</a><a href="/counter.html">Counter</a><a href="/todo.html">Todo</a><a href="/form.html">Sign up</a></nav>
+<main>
+  <h1>Sign up</h1>
+  <form id="signup" novalidate>
+    <label>Name <input id="name" name="name"></label>
+    <p class="error" id="name-error" hidden>Name is required.</p>
+    <label>Email <input id="email" name="email" type="email"></label>
+    <p class="error" id="email-error" hidden>Enter a valid email.</p>
+    <label>Plan
+      <select id="plan" name="plan">
+        <option value="free">Free</option>
+        <option value="pro">Pro</option>
+      </select>
+    </label>
+    <label><input id="terms" type="checkbox"> I accept the terms</label>
+    <p class="error" id="terms-error" hidden>Accept the terms to continue.</p>
+    <button type="submit">Create account</button>
+  </form>
+  <p id="result" role="status" hidden></p>
+</main>
+<script>
+  const form = document.getElementById('signup');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const terms = document.getElementById('terms').checked;
+    const nameOk = name.length > 0;
+    const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    document.getElementById('name-error').hidden = nameOk;
+    document.getElementById('email-error').hidden = emailOk;
+    document.getElementById('terms-error').hidden = terms;
+    if (nameOk && emailOk && terms) {
+      const plan = document.getElementById('plan').value;
+      const result = document.getElementById('result');
+      result.textContent = 'Welcome, ' + name + '. Plan: ' + plan + '.';
+      result.hidden = false;
+      form.hidden = true;
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Counter</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<nav aria-label="Main"><a href="/">Home</a><a href="/counter.html">Counter</a><a href="/todo.html">Todo</a><a href="/form.html">Sign up</a></nav>
+<main>
+  <h1>Counter</h1>
+  <output id="count" aria-live="polite">0</output>
+  <button id="dec" type="button">Decrement</button>
+  <button id="inc" type="button">Increment</button>
+  <button id="reset" type="button">Reset</button>
+  <label>Step <input id="step" type="number" value="1" min="1" max="10"></label>
+</main>
+<script>
+  const out = document.getElementById('count');
+  const step = document.getElementById('step');
+  let value = 0;
+  const render = () => { out.textContent = String(value); };
+  const size = () => Math.min(10, Math.max(1, Number(step.value) || 1));
+  document.getElementById('inc').addEventListener('click', () => { value += size(); render(); });
+  document.getElementById('dec').addEventListener('click', () => { value = Math.max(0, value - size()); render(); });
+  document.getElementById('reset').addEventListener('click', () => { value = 0; render(); });
+</script>
+</body>
+</html>

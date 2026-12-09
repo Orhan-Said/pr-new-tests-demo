@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Demo app</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<nav aria-label="Main"><a href="/">Home</a><a href="/counter.html">Counter</a><a href="/todo.html">Todo</a><a href="/form.html">Sign up</a></nav>
+<main>
+  <h1>Demo app</h1>
+  <p id="intro">A small app for the new-tests workflow demo.</p>
+  <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+</main>
+<script>
+  const btn = document.getElementById('theme');
+  btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    document.body.dataset.theme = on ? 'dark' : 'light';
+  });
+</script>
+</body>
+</html>
