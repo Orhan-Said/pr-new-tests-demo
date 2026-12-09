@@ -59,4 +59,32 @@ test.describe('todo list', () => {
     await expect(page.getByRole('listitem')).toHaveCount(1);
     await expect(page.getByRole('listitem')).toContainText('Keep');
   });
+
+  test('active filter hides done items', async ({ page }) => {
+    await addItem(page, 'Open');
+    await addItem(page, 'Closed');
+    await page.getByLabel('Done: Closed').check();
+    await page.getByRole('button', { name: 'Active' }).click();
+    await expect(page.getByRole('listitem')).toHaveCount(1);
+    await expect(page.getByRole('listitem')).toContainText('Open');
+  });
+
+  test('done filter shows only done items', async ({ page }) => {
+    await addItem(page, 'Open');
+    await addItem(page, 'Closed');
+    await page.getByLabel('Done: Closed').check();
+    await page.getByRole('button', { name: 'Done', exact: true }).click();
+    await expect(page.getByRole('listitem')).toHaveCount(1);
+    await expect(page.getByRole('listitem')).toContainText('Closed');
+  });
+
+  test('all filter shows every item again', async ({ page }) => {
+    await addItem(page, 'Open');
+    await addItem(page, 'Closed');
+    await page.getByLabel('Done: Closed').check();
+    await page.getByRole('button', { name: 'Done', exact: true }).click();
+    await page.getByRole('button', { name: 'All' }).click();
+    await expect(page.getByRole('listitem')).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+  });
 });
