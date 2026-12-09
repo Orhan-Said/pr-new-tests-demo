@@ -75,6 +75,50 @@ What this means in practice:
 the suite with the line Playwright reports in `playwright test --list`. They
 must match, or `file:line` would point at nothing.
 
+## Proof on local branches
+
+Five local branches stand in for pull requests. `bench/prove.sh` prints the
+selectors for each and runs only those tests. Output: `bench/prove.log`.
+
+| Branch | What it adds | Selected | Result |
+|---|---|---|---|
+| `pr/todo-filters` | 3 tests in an existing describe | 3 | 3 passed |
+| `pr/form-keyboard` | a describe with 2 tests (one written over several lines), a comment containing `test(`, and an edited line in an existing test | 3 (describe + 2 tests) | 2 passed |
+| `pr/a11y-spec` | a new spec file with 3 tests | 3 | 3 passed |
+| `pr/counter-step` | 2 tests, one wrong on purpose | 2 | 1 passed, 1 failed (exit 1) |
+| `pr/no-new-tests` | an edit inside an existing test | 0 | Playwright not run |
+
+The first version of `pr/todo-filters` failed for a real reason: the locator
+`getByRole('button', { name: 'Done' })` also matched "Clear done". The selected
+run caught it; the second commit on that branch fixes it.
+
+`bench/ci-local.sh <branch>` runs the job's commands with `CI=true` (act is
+not used). Output: `bench/ci-local.log`.
+
+## Timing
+
+`bench/time.sh` times each command 5 times with `scripts/bench.mjs`. Raw data:
+`bench/results.jsonl`. Wall-clock seconds, median (min to max), N = 5,
+Apple M3 Max, 16 logical CPUs, Node v24.18.0, Playwright 1.65.1, Chromium
+only, default workers. The machine was busy with other work during the run
+(load average about 19).
+
+| Branch | Full suite | Selected only |
+|---|---|---|
+| `main` (35 tests) | 4.06 (3.93 to 4.15) | n/a |
+| `pr/todo-filters` (38 tests, 3 new) | 4.36 (4.26 to 4.44) | 2.04 (1.97 to 2.12) |
+| `pr/form-keyboard` (37 tests, 2 new) | 4.30 (4.19 to 4.38) | 1.66 (1.63 to 1.75) |
+| `pr/a11y-spec` (38 tests, 3 new) | 4.34 (4.17 to 4.45) | 1.88 (1.87 to 1.93) |
+| `pr/counter-step` (37 tests, 2 new, 1 failing) | 4.70 (4.67 to 5.13) | 3.69 (3.58 to 3.74) |
+
+The selector script itself took 0.07 to 0.09 s. `npm run lint` plus
+`npm run typecheck` took 1.58 s median (1.47 to 1.69) on `main`.
+
+This suite is small, so most of each run is Playwright and web server start-up.
+These numbers do not say how much time the workflow saves on a large suite or
+on a GitHub runner. The failing branch's selected run includes a 2 s assertion
+timeout.
+
 ## Compared with the original AWK version
 
 The original used a one-line AWK program. `legacy/` keeps it, and

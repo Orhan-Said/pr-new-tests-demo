@@ -1,0 +1,14 @@
+== pr/todo-filters, legacy selectors: tests/e2e/todo.spec.ts:62 tests/e2e/todo.spec.ts:70 tests/e2e/todo.spec.ts:78
+Error: No tests found.
+exit=1
+== pr/form-keyboard, legacy selectors: tests/e2e/form.spec.ts:63 tests/e2e/form.spec.ts:64 tests/e2e/form.spec.ts:65 tests/e2e/form.spec.ts:68 tests/e2e/form.spec.ts:78
+  ✓  1 [chromium] › tests/e2e/form.spec.ts:81:3 › sign-up form with the keyboard › space toggles the terms checkbox (186ms)
+  ✓  2 [chromium] › tests/e2e/form.spec.ts:70:3 › sign-up form with the keyboard › submits with Enter from the email field after filling every field (251ms)
+  2 passed (1.0s)
+exit=0
+== pr/a11y-spec, legacy selectors: tests/e2e/a11y.spec.ts:3 tests/e2e/a11y.spec.ts:9 tests/e2e/a11y.spec.ts:15
+Error: No tests found.
+exit=1
+== pr/counter-step, legacy selectors: tests/e2e/counter.spec.ts:48 tests/e2e/counter.spec.ts:53
+Error: No tests found.
+exit=1

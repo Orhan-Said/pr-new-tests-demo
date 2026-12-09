@@ -26,8 +26,13 @@ else
   echo "### Run new tests"
   selectors=()
   while IFS= read -r line; do selectors+=("$line"); done < selectors.txt
-  CI=true npx playwright test "${selectors[@]}" 2>&1 | grep -E '✓|✘|passed|failed|flaky|retry|Error:|Run Summary'
-  echo "exit=${PIPESTATUS[0]}"
+  # The github reporter's ::error/::notice annotation lines are counted, not printed.
+  CI=true npx playwright test "${selectors[@]}" > run.log 2>&1
+  ec=$?
+  echo "github reporter annotations: $(grep -c '^::' run.log)"
+  grep -vE '^::' run.log | grep -E '✓|✘|passed|failed|flaky|Retry|Error:'
+  rm -f run.log
+  echo "exit=$ec"
   echo "### Upload HTML report (if: always()): playwright-report/ contains"
   ls playwright-report
 fi

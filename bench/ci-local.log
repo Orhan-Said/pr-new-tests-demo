@@ -1,0 +1,26 @@
+### Compute selectors for newly added tests
+2 new test definition(s) between 3d1175de45f69e6ad67174ee5aabd75e90ee4cd4 and a0637e04784fd1cbbca5a3088c63ab291f4801e3
+Selectors:
+tests/e2e/counter.spec.ts:49
+tests/e2e/counter.spec.ts:55
+steps.select.outputs.count=2
+### Run new tests
+github reporter annotations: 3
+    Error: expect(locator).toHaveText(expected) failed
+    test-results/counter-counter-decrement-below-zero-shows-a-negative-count-chromium/test-failed-1.png
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+    Error: expect(locator).toHaveText(expected) failed
+    test-results/counter-counter-decrement-below-zero-shows-a-negative-count-chromium-retry1/test-failed-1.png
+  1 failed
+  1 passed (5.7s)
+exit=1
+### Upload HTML report (if: always()): playwright-report/ contains
+data
+index.html
+trace
+### Compute selectors for newly added tests
+0 new test definition(s) between 3d1175de45f69e6ad67174ee5aabd75e90ee4cd4 and 246c434564ac362faf775d6f694b5b9f6e4520c3
+Selectors:
+steps.select.outputs.count=0
+### Skip, no new tests
+No new test definitions in this pull request. Playwright was not run.
