@@ -2,6 +2,7 @@
   "name": "pr-new-tests-demo",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Run only the Playwright tests a pull request adds.",
   "type": "module",
   "engines": {

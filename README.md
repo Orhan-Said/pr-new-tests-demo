@@ -162,3 +162,7 @@ test/                   unit tests for the selector (node:test)
 legacy/                 the original AWK program, for comparison
 .github/workflows/      the workflow
 ```
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
