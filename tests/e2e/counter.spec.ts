@@ -45,4 +45,16 @@ test.describe('counter', () => {
     await page.getByRole('button', { name: 'Increment' }).click();
     await expect(page.locator('#count')).toHaveText('5');
   });
+
+  test('caps the step at ten', async ({ page }) => {
+    await page.getByLabel('Step').fill('50');
+    await page.getByRole('button', { name: 'Increment' }).click();
+    await expect(page.locator('#count')).toHaveText('10');
+  });
+
+  test('decrement below zero shows a negative count', async ({ page }) => {
+    // Deliberately wrong: the app clamps at zero. This test should fail.
+    await page.getByRole('button', { name: 'Decrement' }).click();
+    await expect(page.locator('#count')).toHaveText('-1', { timeout: 2000 });
+  });
 });
