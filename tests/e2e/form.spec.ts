@@ -23,7 +23,7 @@ test.describe('sign-up form', () => {
   test('rejects an invalid email', async ({ page }) => {
     await page.getByLabel('Email').fill('not-an-email');
     await page.getByRole('button', { name: 'Create account' }).click();
-    await expect(page.locator('#email-error')).toBeVisible();
+    await expect(page.locator('#email-error')).toHaveText('Enter a valid email.');
   });
 
   test('requires the terms checkbox', async ({ page }) => {
@@ -58,5 +58,29 @@ test.describe('sign-up form', () => {
     await fillValid(page);
     await page.getByRole('button', { name: 'Create account' }).click();
     await expect(page.locator('#name-error')).toBeHidden();
+  });
+});
+
+// Keyboard-only paths. Older note: test('tab order') lived in a manual checklist.
+test.describe('sign-up form with the keyboard', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/form.html');
+  });
+
+  test(
+    'submits with Enter from the email field after filling every field',
+    async ({ page }) => {
+      await page.getByLabel('Name').fill('Grace');
+      await page.getByLabel('I accept the terms').check();
+      await page.getByLabel('Email').fill('grace@example.com');
+      await page.getByLabel('Email').press('Enter');
+      await expect(page.getByRole('status')).toHaveText('Welcome, Grace. Plan: free.');
+    },
+  );
+
+  test('space toggles the terms checkbox', async ({ page }) => {
+    await page.getByLabel('I accept the terms').focus();
+    await page.keyboard.press('Space');
+    await expect(page.getByLabel('I accept the terms')).toBeChecked();
   });
 });
