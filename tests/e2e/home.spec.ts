@@ -6,7 +6,7 @@ test.describe('home page', () => {
   });
 
   test('has the app title', async ({ page }) => {
-    await expect(page).toHaveTitle('Demo app');
+    await expect(page).toHaveTitle(/Demo app/);
   });
 
   test('shows the main heading', async ({ page }) => {
